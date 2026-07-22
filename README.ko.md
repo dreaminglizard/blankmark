@@ -55,10 +55,10 @@ Obsidian을 다시 불러온 뒤 **Blankmark**를 켭니다. 서로 다른 버�
 
 ## 선택 기능: CLI와 Codex skill
 
-Obsidian 플러그인은 CLI 없이 모든 기능을 제공합니다. `blankmark-cli`는 이미 로컬 볼트 접근 권한을 가진 도구나 AI 에이전트가 빈칸 작업을 안전하게 수행하도록 돕는 선택 기능입니다.
+Obsidian 플러그인은 CLI 없이 모든 기능을 제공합니다. `blankmark-cli`는 이미 로컬 볼트 접근 권한을 가진 도구나 AI 에이전트가 빈칸 작업을 안전하게 수행하도록 돕는 선택 기능입니다. npm 정식 게시 전에는 같은 GitHub 릴리스의 `blankmark-cli-0.9.0.tgz`를 내려받아 설치합니다.
 
 ```sh
-npm install --global blankmark-cli
+npm install --global ./blankmark-cli-0.9.0.tgz
 blankmark agent install --vault "볼트 경로"
 blankmark doctor --vault "볼트 경로" --json
 ```

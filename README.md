@@ -55,10 +55,10 @@ Reload Obsidian, then enable **Blankmark**. Do not mix files from different vers
 
 ## Optional CLI and Codex skill
 
-The Obsidian plugin is fully standalone. The optional `blankmark-cli` package exists for local tools and AI agents that already have access to a vault.
+The Obsidian plugin is fully standalone. The optional `blankmark-cli` package exists for local tools and AI agents that already have access to a vault. Until the package is published to npm, download `blankmark-cli-0.9.0.tgz` from the matching GitHub release.
 
 ```sh
-npm install --global blankmark-cli
+npm install --global ./blankmark-cli-0.9.0.tgz
 blankmark agent install --vault "/path/to/vault"
 blankmark doctor --vault "/path/to/vault" --json
 ```

@@ -6,8 +6,10 @@ The Obsidian plugin does not require this package.
 
 ## Install
 
+Until `blankmark-cli` is published to npm, download `blankmark-cli-0.9.0.tgz` from the matching Blankmark GitHub release.
+
 ```sh
-npm install --global blankmark-cli
+npm install --global ./blankmark-cli-0.9.0.tgz
 blankmark vault add --vault "/path/to/vault" --apply
 blankmark doctor --vault "/path/to/vault" --json
 ```

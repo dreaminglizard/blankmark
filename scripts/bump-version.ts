@@ -38,6 +38,28 @@ await writeFile(
   cliSource.replace(/const VERSION = ["'][^"']+["'];/, `const VERSION = "${version}";`),
   "utf8",
 );
+
+for (const documentationPath of [
+  "README.md",
+  "README.ko.md",
+  "packages/cli/README.md",
+]) {
+  const path = join(root, documentationPath);
+  const source = await readFile(path, "utf8");
+  assert.match(
+    source,
+    /blankmark-cli-\d+\.\d+\.\d+\.tgz/,
+    `${documentationPath} does not reference the release CLI archive.`,
+  );
+  await writeFile(
+    path,
+    source.replace(
+      /blankmark-cli-\d+\.\d+\.\d+\.tgz/g,
+      `blankmark-cli-${version}.tgz`,
+    ),
+    "utf8",
+  );
+}
 process.stdout.write(`Blankmark version updated to ${version}.\n`);
 
 async function json<T>(path: string): Promise<T> {

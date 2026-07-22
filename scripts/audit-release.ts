@@ -18,6 +18,11 @@ const manifest = await json<{
 }>("manifest.json");
 const versions = await json<Record<string, string>>("versions.json");
 const cliSource = await readFile(join(root, "packages/cli/src/cli.ts"), "utf8");
+const releaseDocuments = await Promise.all(
+  ["README.md", "README.ko.md", "packages/cli/README.md"].map((path) =>
+    readFile(join(root, path), "utf8"),
+  ),
+);
 
 assert.equal(rootPackage.private, true, "The repository root must not be published to npm.");
 assert.equal(manifest.id, "blankmark");
@@ -33,6 +38,18 @@ assert.match(
   new RegExp(`const VERSION = ["']${escapeRegExp(rootPackage.version)}["']`),
   "CLI version constant is out of sync.",
 );
+for (const document of releaseDocuments) {
+  assert.match(
+    document,
+    new RegExp(`blankmark-cli-${escapeRegExp(rootPackage.version)}\\.tgz`),
+    "CLI archive documentation is out of sync with the release version.",
+  );
+  assert.doesNotMatch(
+    document,
+    /npm install --global blankmark-cli(?:\s|$)/,
+    "Documentation must not claim the unpublished npm package is available.",
+  );
+}
 
 const required = [
   "main.js",
