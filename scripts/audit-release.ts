@@ -23,6 +23,12 @@ const releaseDocuments = await Promise.all(
     readFile(join(root, path), "utf8"),
   ),
 );
+const releaseWorkflow = await readFile(
+  join(root, ".github/workflows/release.yml"),
+  "utf8",
+);
+const releaseNotesPath = `docs/releases/${rootPackage.version}.md`;
+const releaseNotes = await readFile(join(root, releaseNotesPath), "utf8");
 
 assert.equal(rootPackage.private, true, "The repository root must not be published to npm.");
 assert.equal(manifest.id, "blankmark");
@@ -51,6 +57,27 @@ for (const document of releaseDocuments) {
   );
 }
 
+for (const asset of [
+  "README.md",
+  "README.ko.md",
+  "CHANGELOG.md",
+  "LICENSE",
+]) {
+  assert.match(
+    releaseWorkflow,
+    new RegExp(escapeRegExp(asset)),
+    `${asset} must be attached to every GitHub release.`,
+  );
+}
+assert.match(releaseWorkflow, /--notes-file/);
+assert.doesNotMatch(releaseWorkflow, /--generate-notes/);
+assert.match(releaseNotes, /## 한국어/);
+assert.match(releaseNotes, /## English/);
+assert.match(releaseNotes, /### 수동 설치/);
+assert.match(releaseNotes, /### Manual installation/);
+assert.match(releaseNotes, /README\.ko\.md/);
+assert.match(releaseNotes, /README\.md/);
+
 const required = [
   "main.js",
   "manifest.json",
@@ -63,6 +90,7 @@ const required = [
   "packages/cli/LICENSE",
   "packages/cli/assets/codex/SKILL.md",
   "packages/cli/assets/codex/AGENTS.block.md",
+  releaseNotesPath,
 ];
 const sizes: Record<string, number> = {};
 for (const path of required) {
