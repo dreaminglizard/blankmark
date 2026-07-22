@@ -69,13 +69,13 @@
 }
 
 .blankmark-toggle-button {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 2.15rem 0.52rem;
+  display: inline-flex;
   align-items: center;
-  column-gap: 0.4rem;
-  width: 7.6rem;
-  min-width: 7.6rem;
-  max-width: 7.6rem;
+  justify-content: center;
+  gap: 0.28rem;
+  width: 6.6rem;
+  min-width: 6.6rem;
+  max-width: 6.6rem;
   padding: 0 0.65rem;
   font-size: 0.8rem;
   font-weight: 700;
@@ -85,16 +85,20 @@
 }
 
 .blankmark-toggle-label {
+  flex: 0 0 auto;
   overflow: hidden;
   text-align: start;
   text-overflow: ellipsis;
 }
 
 .blankmark-toggle-state {
+  flex: 0 0 2rem;
+  width: 2rem;
   text-align: center;
 }
 
 .blankmark-toggle-dot {
+  flex: 0 0 auto;
   width: 0.52rem;
   height: 0.52rem;
   border-radius: 50%;

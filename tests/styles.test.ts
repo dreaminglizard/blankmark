@@ -15,3 +15,13 @@ test("active-line reveal excludes bbox markers", () => {
     /\.cm-activeLine\s+\.blankmark-answer:not\(\.blankmark-marker-bbox\)/,
   );
 });
+
+test("toggle keeps a compact fixed width without stretching its label gap", () => {
+  const toggleRules = [
+    ...styles.matchAll(/(?:^|\n)\.blankmark-toggle-button\s*\{([\s\S]*?)\}/g),
+  ];
+  const toggleRule = toggleRules.at(-1)?.[1] ?? "";
+  assert.match(toggleRule, /display:\s*inline-flex/);
+  assert.match(toggleRule, /width:\s*6\.6rem/);
+  assert.doesNotMatch(toggleRule, /grid-template-columns/);
+});
