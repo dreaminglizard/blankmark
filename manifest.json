@@ -1,0 +1,10 @@
+{
+  "id": "blankmark",
+  "name": "Blankmark",
+  "version": "0.9.0",
+  "minAppVersion": "1.12.7",
+  "description": "Turn highlights and math markers into layout-preserving recall blanks.",
+  "author": "dreaminglizard",
+  "authorUrl": "https://github.com/dreaminglizard",
+  "isDesktopOnly": false
+}

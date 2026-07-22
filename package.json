@@ -1,0 +1,36 @@
+{
+  "name": "blankmark-obsidian",
+  "version": "0.9.0",
+  "private": true,
+  "description": "Blank recall and marker authoring for Obsidian, with an optional agent-safe CLI.",
+  "type": "module",
+  "scripts": {
+    "build": "npm run typecheck && node esbuild.config.mjs production",
+    "build:plugin": "node esbuild.config.mjs production plugin",
+    "build:cli": "node esbuild.config.mjs production cli",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "tsx --test tests/**/*.test.ts",
+    "check": "npm run typecheck && npm run lint && npm test && npm run build:plugin && npm run build:cli && npm run audit:runtime && npm run audit:release",
+    "audit:runtime": "tsx scripts/audit-runtime.ts",
+    "audit:release": "tsx scripts/audit-release.ts",
+    "pack:cli": "npm run build:cli && npm pack ./packages/cli --pack-destination ./dist",
+    "version:bump": "tsx scripts/bump-version.ts",
+    "migrate:frontmatter-state": "tsx scripts/migrate-frontmatter-state.ts",
+    "audit:vault": "tsx scripts/audit-vault.ts"
+  },
+  "devDependencies": {
+    "@codemirror/state": "6.5.0",
+    "@codemirror/view": "6.38.6",
+    "@eslint/js": "^9.39.4",
+    "@types/node": "^24.0.0",
+    "esbuild": "0.25.5",
+    "eslint": "^9.39.4",
+    "eslint-plugin-obsidianmd": "^0.4.0",
+    "globals": "^17.6.0",
+    "obsidian": "1.12.3",
+    "tsx": "^4.20.6",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.59.1"
+  }
+}

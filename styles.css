@@ -1,0 +1,237 @@
+/* Blankmark: plugin-owned controls and marker concealment. */
+
+.blankmark-leaf-host {
+  position: relative;
+  --blankmark-marker-color: #ff0057;
+  --blankmark-highlight-bg: color-mix(
+    in srgb,
+    var(--blankmark-marker-color) 42%,
+    transparent
+  );
+  --blankmark-line: color-mix(in srgb, var(--text-muted) 48%, transparent);
+}
+
+.blankmark-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: var(--layer-popover, 30);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.blankmark-controls {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 3.5rem;
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  pointer-events: auto;
+}
+
+.blankmark-controls.is-visible {
+  display: flex;
+}
+
+.blankmark-icon-button,
+.blankmark-toggle-button {
+  box-sizing: border-box;
+  height: 2.9rem;
+  margin: 0;
+  color: var(--text-muted);
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 999px;
+  box-shadow: 0 0.38rem 1.25rem rgb(0 0 0 / 23%);
+  font-family: var(--font-interface);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.blankmark-icon-button {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.9rem;
+  min-width: 2.9rem;
+  padding: 0;
+}
+
+.blankmark-icon-button.is-visible {
+  display: inline-flex;
+}
+
+.blankmark-icon-button svg,
+.blankmark-toggle-icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.blankmark-toggle-button {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr) 2.55rem 0.52rem;
+  align-items: center;
+  column-gap: 0.42rem;
+  width: 10.5rem;
+  min-width: 10.5rem;
+  max-width: 10.5rem;
+  padding: 0 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.blankmark-toggle-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+}
+
+.blankmark-toggle-label {
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis;
+}
+
+.blankmark-toggle-state {
+  text-align: center;
+}
+
+.blankmark-toggle-dot {
+  width: 0.52rem;
+  height: 0.52rem;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+
+.blankmark-toggle-button[data-state="on"] {
+  color: var(--text-on-accent);
+  background: var(--interactive-accent);
+  border-color: var(--interactive-accent);
+}
+
+.blankmark-toggle-button[data-state="on"] .blankmark-toggle-dot {
+  background: var(--text-on-accent);
+}
+
+.blankmark-icon-button:hover:not(:disabled),
+.blankmark-toggle-button:hover:not(:disabled) {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+
+.blankmark-toggle-button[data-state="on"]:hover:not(:disabled) {
+  color: var(--text-on-accent);
+  background: var(--interactive-accent-hover);
+}
+
+.blankmark-icon-button:focus-visible,
+.blankmark-toggle-button:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 3px;
+}
+
+.blankmark-icon-button:active:not(:disabled),
+.blankmark-toggle-button:active:not(:disabled) {
+  opacity: 0.88;
+}
+
+.blankmark-icon-button:disabled,
+.blankmark-toggle-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.46;
+}
+
+.blankmark-toggle-button.is-busy {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.blankmark-toggle-button.is-corrupt {
+  border-color: var(--text-error);
+}
+
+:where(.blankmark-marker-magic-pen) {
+  background-color: var(--blankmark-highlight-bg);
+  border-radius: 0.12em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Inline styles and MathJax attributes require these narrowly scoped overrides. */
+.blankmark-blanks-on .blankmark-answer,
+.blankmark-blanks-on .blankmark-answer * {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  caret-color: transparent !important;
+  text-shadow: none !important;
+}
+
+.blankmark-blanks-on .blankmark-answer {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: inset 0 -1px 0 var(--blankmark-line) !important;
+}
+
+.blankmark-blanks-on .blankmark-answer mjx-container,
+.blankmark-blanks-on .blankmark-answer mjx-container *,
+.blankmark-blanks-on mjx-container.blankmark-answer,
+.blankmark-blanks-on mjx-container.blankmark-answer * {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  fill: transparent !important;
+  stroke: transparent !important;
+  background-color: transparent !important;
+  text-shadow: none !important;
+}
+
+/* The active edit line remains visible so answers can be corrected safely. */
+.blankmark-blanks-on .cm-activeLine .blankmark-answer,
+.blankmark-blanks-on .cm-activeLine .blankmark-answer * {
+  color: var(--text-normal) !important;
+  -webkit-text-fill-color: var(--text-normal) !important;
+  caret-color: var(--caret-color) !important;
+  fill: currentColor !important;
+  stroke: currentColor !important;
+  text-shadow: none !important;
+}
+
+.blankmark-blanks-on .cm-activeLine .blankmark-answer {
+  background-color: var(--blankmark-highlight-bg) !important;
+  box-shadow: none !important;
+}
+
+body:is(.is-mobile, .is-phone) .blankmark-controls {
+  right: calc(env(safe-area-inset-right, 0px) + 0.85rem);
+  bottom: max(calc(env(safe-area-inset-bottom, 0px) + 9.75rem), 8.5rem);
+}
+
+body:is(.is-mobile, .is-phone) .blankmark-icon-button,
+body:is(.is-mobile, .is-phone) .blankmark-toggle-button {
+  height: 3rem;
+  min-height: 3rem;
+  max-height: 3rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blankmark-icon-button,
+  .blankmark-toggle-button {
+    transition:
+      color 120ms ease,
+      background-color 120ms ease,
+      border-color 120ms ease,
+      opacity 120ms ease;
+  }
+}
+
+@media print {
+  .blankmark-overlay {
+    display: none;
+  }
+}
