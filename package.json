@@ -14,7 +14,7 @@
     "check": "npm run typecheck && npm run lint && npm test && npm run build:plugin && npm run build:cli && npm run audit:runtime && npm run audit:release",
     "audit:runtime": "tsx scripts/audit-runtime.ts",
     "audit:release": "tsx scripts/audit-release.ts",
-    "pack:cli": "npm run build:cli && npm pack ./packages/cli --pack-destination ./dist",
+    "pack:cli": "npm run build:cli && tsx scripts/ensure-dist.ts && npm pack ./packages/cli --pack-destination ./dist",
     "version:bump": "tsx scripts/bump-version.ts",
     "migrate:frontmatter-state": "tsx scripts/migrate-frontmatter-state.ts",
     "audit:vault": "tsx scripts/audit-vault.ts"

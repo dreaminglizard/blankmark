@@ -24,7 +24,7 @@ jobs:
         run: |
           node -e 'const m=require("./manifest.json"); if (m.version !== process.env.RELEASE_TAG) throw new Error(`Tag ${process.env.RELEASE_TAG} does not match manifest ${m.version}`)'
           npm run check
-          npm pack ./packages/cli --pack-destination ./dist
+          npm run pack:cli
           sha256sum main.js manifest.json styles.css dist/*.tgz > SHA256SUMS.txt
       - name: Publish GitHub release
         env:
