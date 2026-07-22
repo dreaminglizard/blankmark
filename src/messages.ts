@@ -1,5 +1,9 @@
 import type { TransformErrorCode } from "../packages/core/src/transform";
-import type { LanguageMode, Locale } from "./constants";
+import type {
+  HighlightColorPresetId,
+  LanguageMode,
+  Locale,
+} from "./constants";
 
 const en = {
   languageName: "Language",
@@ -9,6 +13,17 @@ const en = {
   languageEnglish: "English",
   highlightColorName: "Highlighter color",
   highlightColorDescription: "Use one color for every marker, including new math markers.",
+  colorPresetsName: "Color presets",
+  colorPresetsDescription: "Choose a commonly used highlighter color.",
+  colorPresets: {
+    yellow: "Yellow",
+    orange: "Orange",
+    red: "Red",
+    pink: "Pink",
+    green: "Green",
+    blue: "Blue",
+    purple: "Purple",
+  },
   commandToggle: "Toggle blank mode",
   commandSmart: "Smart highlighter",
   commandMarkdown: "Mark selection with Markdown",
@@ -49,9 +64,10 @@ const en = {
 } as const;
 
 type Dictionary = {
-  [K in Exclude<keyof typeof en, "transformErrors">]: string;
+  [K in Exclude<keyof typeof en, "transformErrors" | "colorPresets">]: string;
 } & {
   transformErrors: Record<TransformErrorCode, string>;
+  colorPresets: Record<HighlightColorPresetId, string>;
 };
 
 const ko: Dictionary = {
@@ -62,6 +78,17 @@ const ko: Dictionary = {
   languageEnglish: "English",
   highlightColorName: "형광펜 색상",
   highlightColorDescription: "모든 빈칸 표시와 새 수식 마커에 같은 색상을 사용합니다.",
+  colorPresetsName: "대표 색상",
+  colorPresetsDescription: "자주 쓰는 형광펜 색상을 바로 선택합니다.",
+  colorPresets: {
+    yellow: "노랑",
+    orange: "주황",
+    red: "빨강",
+    pink: "핑크",
+    green: "초록",
+    blue: "파랑",
+    purple: "보라",
+  },
   commandToggle: "빈칸 모드 전환",
   commandSmart: "스마트 형광펜",
   commandMarkdown: "Markdown으로 빈칸 표시",

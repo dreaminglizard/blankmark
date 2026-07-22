@@ -37,3 +37,9 @@ test("toggle keeps a compact fixed width without stretching its label gap", () =
   assert.match(toggleRule, /width:\s*6\.6rem/);
   assert.doesNotMatch(toggleRule, /grid-template-columns/);
 });
+
+test("preset swatches have selected, focus and touch-target styling", () => {
+  assert.match(styles, /button\.blankmark-color-preset\s*\{[\s\S]*min-width:\s*2\.75rem/);
+  assert.match(styles, /button\.blankmark-color-preset\.is-selected/);
+  assert.match(styles, /button\.blankmark-color-preset:focus-visible/);
+});
