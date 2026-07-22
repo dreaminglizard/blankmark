@@ -27,7 +27,6 @@ class LeafController {
   private controls: HTMLDivElement;
   private markerButton: HTMLButtonElement;
   private toggleButton: HTMLButtonElement;
-  private toggleIcon: HTMLSpanElement;
   private toggleLabel: HTMLSpanElement;
   private toggleState: HTMLSpanElement;
 
@@ -59,9 +58,6 @@ class LeafController {
     this.toggleButton = this.controls.createEl("button", {
       cls: "blankmark-toggle-button",
       attr: { type: "button" },
-    });
-    this.toggleIcon = this.toggleButton.createSpan({
-      cls: "blankmark-toggle-icon",
     });
     this.toggleLabel = this.toggleButton.createSpan({
       cls: "blankmark-toggle-label",
@@ -119,7 +115,6 @@ class LeafController {
         : messages.ariaTurnOn;
     this.toggleButton.setAttr("aria-label", corrupt ? messages.stateCorrupt : aria);
     this.toggleButton.title = corrupt ? messages.stateCorrupt : aria;
-    setIcon(this.toggleIcon, enabled ? "eye-off" : "eye");
     this.toggleLabel.setText(messages.buttonLabel);
     this.toggleState.setText(
       busy || !loaded

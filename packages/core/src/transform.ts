@@ -66,6 +66,27 @@ function normalized(selection: OffsetSelection): { from: number; to: number } {
   };
 }
 
+function trimSmartLineSelection(
+  text: string,
+  selection: OffsetSelection,
+): { from: number; to: number; selection: OffsetSelection } {
+  const bounds = normalized(selection);
+  if (bounds.from === bounds.to) return { ...bounds, selection };
+  const selected = text.slice(bounds.from, bounds.to);
+  const lineEnding = selected.match(/(?:\r\n|\n|\r)$/)?.[0] ?? "";
+  if (!lineEnding) return { ...bounds, selection };
+  const to = bounds.to - lineEnding.length;
+  if (to <= bounds.from) return { ...bounds, selection };
+  const forward = selection.anchor <= selection.head;
+  return {
+    from: bounds.from,
+    to,
+    selection: forward
+      ? { anchor: bounds.from, head: to }
+      : { anchor: to, head: bounds.from },
+  };
+}
+
 function isSingleLine(text: string): boolean {
   return !/[\r\n]/.test(text);
 }
@@ -226,8 +247,12 @@ export function buildTransform(
   const scan = scanMarkers(text);
   const plans: PlannedChange[] = [];
 
-  for (const selection of selections) {
-    const { from, to } = normalized(selection);
+  for (const sourceSelection of selections) {
+    const adjusted =
+      command === "smart"
+        ? trimSmartLineSelection(text, sourceSelection)
+        : { ...normalized(sourceSelection), selection: sourceSelection };
+    const { from, to, selection } = adjusted;
     const enclosing = smallestEnclosingMarker(scan.markers, from, to);
     const expectedKind = kindForCommand(command);
 

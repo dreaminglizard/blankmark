@@ -21,12 +21,14 @@ test("manual language selection overrides the Obsidian locale", () => {
 test("Korean and English labels are concise and complete", () => {
   const ko = dictionary("ko");
   const en = dictionary("en");
-  assert.equal(ko.buttonLabel, "빈칸 모드");
-  assert.equal(ko.stateOn, "켬");
-  assert.equal(ko.stateOff, "끔");
-  assert.equal(en.buttonLabel, "Blank mode");
-  assert.equal(en.stateOn, "On");
-  assert.equal(en.stateOff, "Off");
+  assert.equal(ko.buttonLabel, "빈칸");
+  assert.equal(ko.stateOn, "ON");
+  assert.equal(ko.stateOff, "OFF");
+  assert.equal(ko.menuSmart, "스마트 형광펜");
+  assert.equal(en.buttonLabel, "Blank");
+  assert.equal(en.stateOn, "ON");
+  assert.equal(en.stateOff, "OFF");
+  assert.equal(en.menuSmart, "Smart highlighter");
   assert.ok(transformErrorMessage("ko", "protected-context").includes("코드"));
   assert.ok(transformErrorMessage("en", "protected-context").includes("code"));
 });

@@ -17,6 +17,19 @@ test("Smart wraps ordinary text with Markdown highlight", () => {
   assert.equal(transform("answer", 0, 6, "smart"), "==answer==");
 });
 
+test("Smart wraps a full sentence while leaving its selected line break outside", () => {
+  const source = "문장 전체를 선택합니다.\n다음 문장";
+  const lineEnd = source.indexOf("\n") + 1;
+  assert.equal(
+    transform(source, 0, lineEnd, "smart"),
+    "==문장 전체를 선택합니다.==\n다음 문장",
+  );
+  assert.equal(
+    transform(source, lineEnd, 0, "smart"),
+    "==문장 전체를 선택합니다.==\n다음 문장",
+  );
+});
+
 test("Smart inserts an empty pair and places the caret inside", () => {
   const result = buildTransform("before after", [{ anchor: 7, head: 7 }], "smart");
   assert.equal(result.ok, true);

@@ -10,7 +10,7 @@
     "build:cli": "node esbuild.config.mjs production cli",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "test": "tsx --test tests/**/*.test.ts",
+    "test": "tsx --test tests/*.test.ts",
     "check": "npm run typecheck && npm run lint && npm test && npm run build:plugin && npm run build:cli && npm run audit:runtime && npm run audit:release",
     "audit:runtime": "tsx scripts/audit-runtime.ts",
     "audit:release": "tsx scripts/audit-release.ts",
