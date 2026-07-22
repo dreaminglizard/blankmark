@@ -46,8 +46,9 @@ assert.match(styles, /\.blankmark-overlay\s*\{/);
 assert.match(styles, /env\(safe-area-inset-bottom/);
 
 const importantCount = (styles.match(/!important/g) ?? []).length;
-// 21 base concealment rules plus 7 leaf-scoped MathJax bbox fallback rules.
-const maxScopedImportantRules = 28;
+// 21 base concealment rules, 7 bbox concealment fallbacks, and 2 unified
+// highlighter-color overrides for inline HTML and MathJax backgrounds.
+const maxScopedImportantRules = 30;
 assert.ok(
   importantCount <= maxScopedImportantRules,
   `Scoped concealment CSS unexpectedly grew to ${importantCount} !important rules.`,

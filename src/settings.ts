@@ -30,13 +30,13 @@ export class BlankmarkSettingsTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
-      .setName(messages.mathColorName)
-      .setDesc(messages.mathColorDescription)
+      .setName(messages.highlightColorName)
+      .setDesc(messages.highlightColorDescription)
       .addColorPicker((picker) =>
         picker
-          .setValue(this.host.preferences.mathMarkerColor)
+          .setValue(this.host.preferences.highlightColor)
           .onChange(async (value) => {
-            await this.host.updateMarkerColor(normalizeMarkerColor(value));
+            await this.host.updateHighlightColor(normalizeMarkerColor(value));
           }),
       );
   }

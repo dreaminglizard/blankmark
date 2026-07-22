@@ -11,6 +11,7 @@ Blankmark turns marked answers into layout-preserving recall blanks in Obsidian.
 - Conceals answer content without collapsing its width, line wrapping, tables, or math layout.
 - Keeps ordinary text editable on the active line; math blanks stay concealed until blank mode is turned off.
 - Supports Markdown `==answer==`, HTML `<mark>answer</mark>`, MathJax `\bbox[color]{answer}`, and legacy `.magic-pen` spans.
+- Uses one **Highlighter color** setting for every supported marker. Existing inline colors are preserved in the note but displayed with the selected color inside Blankmark; new `\bbox` markers use it in their syntax too.
 - Adds one marker menu and six commands for the command palette and user-defined hotkeys.
 - Uses natural Korean or English automatically, with a manual language override.
 
@@ -25,6 +26,8 @@ The highlighter button appears while editing.
 - **HTML mark** writes a theme-compatible plain `<mark>` wrapper.
 - **Math \bbox** preserves `$…$` or `$$…$$` delimiters and wraps only their content.
 - **Remove marker** unwraps any supported marker.
+
+Change **Settings → Blankmark → Highlighter color** once to recolor Markdown, HTML, legacy, and math highlights together in Reading view and the editor.
 
 With no selection, a marker pair is inserted and the caret is placed inside it. Properties, code fences, inline code, HTML comments, unsafe partial selections, and overlapping multicursors are rejected without changing the note. Each successful editor action is one undo transaction.
 

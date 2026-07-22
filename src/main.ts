@@ -10,6 +10,7 @@ import type { TransformCommand } from "../packages/core/src/transform";
 import {
   DEFAULT_PREFERENCES,
   STATE_POLL_MS,
+  normalizePreferences,
   type BlankmarkPreferences,
   type CommandId,
   type LanguageMode,
@@ -42,7 +43,7 @@ export default class BlankmarkPlugin extends Plugin {
     await this.state.initialize();
     this.controls = new LeafControlManager(this.app, this.state, {
       locale: () => this.locale,
-      markerColor: () => this.preferences.mathMarkerColor,
+      markerColor: () => this.preferences.highlightColor,
     });
 
     this.registerEditorExtension(createConcealExtension());
@@ -75,24 +76,16 @@ export default class BlankmarkPlugin extends Plugin {
     this.controls.refresh();
   }
 
-  async updateMarkerColor(color: string): Promise<void> {
+  async updateHighlightColor(color: string): Promise<void> {
     const normalized = normalizeMarkerColor(color);
-    if (this.preferences.mathMarkerColor === normalized) return;
-    this.preferences.mathMarkerColor = normalized;
+    if (this.preferences.highlightColor === normalized) return;
+    this.preferences.highlightColor = normalized;
     await this.savePreferences();
+    this.controls?.refresh();
   }
 
   private async loadPreferences(): Promise<void> {
-    const saved = (await this.loadData()) as Partial<BlankmarkPreferences> | null;
-    const language = saved?.language;
-    this.preferences = {
-      schemaVersion: 1,
-      language:
-        language === "ko" || language === "en" || language === "auto"
-          ? language
-          : DEFAULT_PREFERENCES.language,
-      mathMarkerColor: normalizeMarkerColor(saved?.mathMarkerColor),
-    };
+    this.preferences = normalizePreferences(await this.loadData());
   }
 
   private async savePreferences(): Promise<void> {
@@ -145,7 +138,7 @@ export default class BlankmarkPlugin extends Plugin {
           applyEditorTransform(
             editor,
             command,
-            this.preferences.mathMarkerColor,
+            this.preferences.highlightColor,
             this.locale,
           );
         }

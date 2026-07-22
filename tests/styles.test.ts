@@ -16,6 +16,18 @@ test("active-line reveal excludes bbox markers", () => {
   );
 });
 
+test("one highlighter color overrides every supported marker", () => {
+  assert.match(styles, /--blankmark-highlight-bg:\s*var\(--blankmark-marker-color\)/);
+  assert.match(
+    styles,
+    /:is\(\.blankmark-answer, mark, \.magic-pen, \.cm-highlight\)[\s\S]*background-color:\s*var\(--blankmark-marker-color\)\s*!important/,
+  );
+  assert.match(
+    styles,
+    /mjx-container\[style\*="background"\][\s\S]*background-color:\s*var\(--blankmark-marker-color\)\s*!important/,
+  );
+});
+
 test("toggle keeps a compact fixed width without stretching its label gap", () => {
   const toggleRules = [
     ...styles.matchAll(/(?:^|\n)\.blankmark-toggle-button\s*\{([\s\S]*?)\}/g),

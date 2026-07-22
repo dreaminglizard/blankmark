@@ -3,11 +3,7 @@
 .blankmark-leaf-host {
   position: relative;
   --blankmark-marker-color: #ff0057;
-  --blankmark-highlight-bg: color-mix(
-    in srgb,
-    var(--blankmark-marker-color) 42%,
-    transparent
-  );
+  --blankmark-highlight-bg: var(--blankmark-marker-color);
   --blankmark-line: color-mix(in srgb, var(--text-muted) 48%, transparent);
 }
 
@@ -152,11 +148,27 @@
   border-color: var(--text-error);
 }
 
-:where(.blankmark-marker-magic-pen) {
-  background-color: var(--blankmark-highlight-bg);
+.blankmark-leaf-host .blankmark-answer {
   border-radius: 0.12em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
+}
+
+/* One setting controls every supported marker, including legacy inline colors. */
+.blankmark-leaf-host:not(.blankmark-blanks-on)
+  :is(.blankmark-answer, mark, .magic-pen, .cm-highlight),
+.blankmark-leaf-host:not(.blankmark-blanks-on)
+  .blankmark-answer
+  [style*="background"] {
+  background-color: var(--blankmark-marker-color) !important;
+}
+
+/* Live Preview can render a bbox before its source range is annotated. */
+.blankmark-leaf-host:not(.blankmark-blanks-on)
+  :is(.markdown-source-view.mod-cm6, .markdown-rendered)
+  :is(.math, .math-inline, .math-block)
+  :is(mjx-container[style*="background"], mjx-container [style*="background"]) {
+  background-color: var(--blankmark-marker-color) !important;
 }
 
 /* Inline styles and MathJax attributes require these narrowly scoped overrides. */
