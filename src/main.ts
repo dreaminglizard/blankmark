@@ -10,6 +10,7 @@ import type { TransformCommand } from "../packages/core/src/transform";
 import {
   DEFAULT_PREFERENCES,
   STATE_POLL_MS,
+  normalizeCustomHighlightColors,
   normalizePreferences,
   type BlankmarkPreferences,
   type CommandId,
@@ -82,6 +83,32 @@ export default class BlankmarkPlugin extends Plugin {
     this.preferences.highlightColor = normalized;
     await this.savePreferences();
     this.controls?.refresh();
+  }
+
+  async addCustomHighlightColor(color: string): Promise<boolean> {
+    const next = normalizeCustomHighlightColors([
+      ...this.preferences.customHighlightColors,
+      color,
+    ]);
+    if (next.length === this.preferences.customHighlightColors.length) {
+      return false;
+    }
+    this.preferences.customHighlightColors = next;
+    await this.savePreferences();
+    return true;
+  }
+
+  async removeCustomHighlightColor(color: string): Promise<boolean> {
+    const normalized = normalizeMarkerColor(color);
+    const next = this.preferences.customHighlightColors.filter(
+      (candidate) => candidate !== normalized,
+    );
+    if (next.length === this.preferences.customHighlightColors.length) {
+      return false;
+    }
+    this.preferences.customHighlightColors = next;
+    await this.savePreferences();
+    return true;
   }
 
   private async loadPreferences(): Promise<void> {

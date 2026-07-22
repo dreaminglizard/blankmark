@@ -148,12 +148,60 @@
   border-color: var(--text-error);
 }
 
+.blankmark-highlight-control {
+  display: flex;
+  flex: 0 1 24rem;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.65rem;
+}
+
+.blankmark-color-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+button.blankmark-color-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  min-height: 2.5rem;
+  margin: 0;
+  padding: 0;
+  color: var(--text-muted);
+  background: var(--interactive-normal);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--button-radius);
+  cursor: pointer;
+}
+
+button.blankmark-color-action:hover:not(:disabled) {
+  color: var(--text-normal);
+  background: var(--interactive-hover);
+}
+
+button.blankmark-color-action:focus-visible {
+  outline: 3px solid var(--interactive-accent);
+  outline-offset: 2px;
+}
+
+button.blankmark-color-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.38;
+}
+
 .blankmark-color-presets {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
+  width: 100%;
   gap: 0.5rem;
-  max-width: 22rem;
+  max-width: 24rem;
 }
 
 button.blankmark-color-preset {
@@ -190,6 +238,10 @@ button.blankmark-color-preset::after {
 button.blankmark-color-preset.is-selected {
   outline: 2px solid var(--text-normal);
   outline-offset: 2px;
+}
+
+button.blankmark-color-preset.is-custom {
+  border-style: dashed;
 }
 
 button.blankmark-color-preset.is-selected::after {
@@ -328,9 +380,21 @@ body:is(.is-mobile, .is-phone) .blankmark-toggle-button {
   max-height: 3rem;
 }
 
+body:is(.is-mobile, .is-phone) .blankmark-highlight-control {
+  width: 100%;
+  max-width: none;
+  align-items: stretch;
+}
+
+body:is(.is-mobile, .is-phone) .blankmark-color-actions,
+body:is(.is-mobile, .is-phone) .blankmark-color-presets {
+  justify-content: flex-start;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .blankmark-icon-button,
   .blankmark-toggle-button,
+  button.blankmark-color-action,
   button.blankmark-color-preset,
   button.blankmark-color-preset::after {
     transition:

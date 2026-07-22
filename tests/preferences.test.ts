@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   DEFAULT_PREFERENCES,
   HIGHLIGHT_COLOR_PRESETS,
+  normalizeCustomHighlightColors,
   normalizePreferences,
 } from "../src/constants";
 
@@ -14,9 +15,10 @@ test("migrates the legacy math-only color into the unified highlighter color", (
       mathMarkerColor: "#12ABEF",
     }),
     {
-      schemaVersion: 2,
+      schemaVersion: 3,
       language: "ko",
       highlightColor: "#12abef",
+      customHighlightColors: [],
     },
   );
 });
@@ -30,6 +32,42 @@ test("prefers the unified color and safely normalizes invalid settings", () => {
     "#abcdef",
   );
   assert.deepEqual(normalizePreferences(null), DEFAULT_PREFERENCES);
+});
+
+test("migrates schema 2 settings with no custom presets", () => {
+  assert.deepEqual(
+    normalizePreferences({
+      schemaVersion: 2,
+      language: "en",
+      highlightColor: "#123456",
+    }),
+    {
+      schemaVersion: 3,
+      language: "en",
+      highlightColor: "#123456",
+      customHighlightColors: [],
+    },
+  );
+});
+
+test("normalizes user presets without duplicates, built-ins or invalid colors", () => {
+  assert.deepEqual(
+    normalizeCustomHighlightColors([
+      "#ABCDEF",
+      "#abcdef",
+      "invalid",
+      "#ffff00",
+      "#123456",
+      42,
+    ]),
+    ["#abcdef", "#123456"],
+  );
+  assert.deepEqual(
+    normalizePreferences({
+      customHighlightColors: ["#ABCDEF", "#abcdef", "#123456"],
+    }).customHighlightColors,
+    ["#abcdef", "#123456"],
+  );
 });
 
 test("ships unique valid presets and includes the default highlighter color", () => {

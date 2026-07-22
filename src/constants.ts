@@ -26,22 +26,43 @@ export const HIGHLIGHT_COLOR_PRESETS = [
 export type HighlightColorPresetId =
   (typeof HIGHLIGHT_COLOR_PRESETS)[number]["id"];
 
+const BUILT_IN_HIGHLIGHT_COLORS = new Set<string>(
+  HIGHLIGHT_COLOR_PRESETS.map((preset) => preset.color),
+);
+
+export function normalizeCustomHighlightColors(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  const seen = new Set(BUILT_IN_HIGHLIGHT_COLORS);
+  const colors: string[] = [];
+  for (const item of value) {
+    if (typeof item !== "string") continue;
+    const color = item.trim().toLowerCase();
+    if (!/^#[0-9a-f]{6}$/.test(color) || seen.has(color)) continue;
+    seen.add(color);
+    colors.push(color);
+  }
+  return colors;
+}
+
 export interface BlankmarkPreferences {
-  schemaVersion: 2;
+  schemaVersion: 3;
   language: LanguageMode;
   highlightColor: string;
+  customHighlightColors: string[];
 }
 
 export const DEFAULT_PREFERENCES: BlankmarkPreferences = {
-  schemaVersion: 2,
+  schemaVersion: 3,
   language: "auto",
   highlightColor: DEFAULT_MARKER_COLOR,
+  customHighlightColors: [],
 };
 
 interface StoredPreferences {
   language?: unknown;
   highlightColor?: unknown;
   mathMarkerColor?: unknown;
+  customHighlightColors?: unknown;
 }
 
 export function normalizePreferences(value: unknown): BlankmarkPreferences {
@@ -50,13 +71,16 @@ export function normalizePreferences(value: unknown): BlankmarkPreferences {
     : {};
   const language = saved.language;
   return {
-    schemaVersion: 2,
+    schemaVersion: 3,
     language:
       language === "ko" || language === "en" || language === "auto"
         ? language
         : DEFAULT_PREFERENCES.language,
     highlightColor: normalizeMarkerColor(
       saved.highlightColor ?? saved.mathMarkerColor,
+    ),
+    customHighlightColors: normalizeCustomHighlightColors(
+      saved.customHighlightColors,
     ),
   };
 }

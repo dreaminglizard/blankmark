@@ -1,4 +1,9 @@
-import { PluginSettingTab, Setting } from "obsidian";
+import {
+  ColorComponent,
+  PluginSettingTab,
+  Setting,
+  setIcon,
+} from "obsidian";
 import { normalizeMarkerColor } from "../packages/core/src/config";
 import {
   HIGHLIGHT_COLOR_PRESETS,
@@ -14,20 +19,31 @@ export class BlankmarkSettingsTab extends PluginSettingTab {
 
   display(): void {
     const { containerEl } = this;
+    const host = this.host;
     const messages = dictionary(this.host.locale);
     const presetButtons: Array<{
       button: HTMLButtonElement;
       color: string;
     }> = [];
-    let setPickerValue: ((color: string) => void) | null = null;
-    const syncPresetSelection = (color: string) => {
+    const builtInColors = new Set<string>(
+      HIGHLIGHT_COLOR_PRESETS.map((preset) => preset.color),
+    );
+    function syncPresetSelection(color: string) {
       const normalized = normalizeMarkerColor(color);
       for (const preset of presetButtons) {
         const selected = preset.color === normalized;
         preset.button.toggleClass("is-selected", selected);
         preset.button.setAttr("aria-pressed", String(selected));
       }
-    };
+      const custom = host.preferences.customHighlightColors.includes(
+        normalized,
+      );
+      const known = custom || builtInColors.has(normalized);
+      addPresetButton.disabled = known;
+      addPresetButton.setAttr("aria-disabled", String(known));
+      removePresetButton.disabled = !custom;
+      removePresetButton.setAttr("aria-disabled", String(!custom));
+    }
     containerEl.empty();
 
     new Setting(containerEl)
@@ -45,47 +61,96 @@ export class BlankmarkSettingsTab extends PluginSettingTab {
           }),
       );
 
-    new Setting(containerEl)
+    const colorSetting = new Setting(containerEl)
       .setName(messages.highlightColorName)
-      .setDesc(messages.highlightColorDescription)
-      .addColorPicker((picker) => {
-        setPickerValue = (color) => picker.setValue(color);
-        picker
-          .setValue(this.host.preferences.highlightColor)
-          .onChange(async (value) => {
-            const color = normalizeMarkerColor(value);
-            await this.host.updateHighlightColor(color);
-            syncPresetSelection(color);
-          });
+      .setDesc(messages.highlightColorDescription);
+    colorSetting.controlEl.addClass("blankmark-highlight-control");
+
+    const actionRow = colorSetting.controlEl.createDiv({
+      cls: "blankmark-color-actions",
+    });
+    const picker = new ColorComponent(actionRow)
+      .setValue(this.host.preferences.highlightColor)
+      .onChange(async (value) => {
+        const color = normalizeMarkerColor(value);
+        await this.host.updateHighlightColor(color);
+        syncPresetSelection(color);
       });
 
-    const presetSetting = new Setting(containerEl)
-      .setName(messages.colorPresetsName)
-      .setDesc(messages.colorPresetsDescription);
-    const presetGroup = presetSetting.controlEl.createDiv({
+    const addPresetButton = actionRow.createEl("button", {
+      cls: "blankmark-color-action",
+      attr: {
+        type: "button",
+        title: messages.saveColorPreset,
+        "aria-label": messages.saveColorPreset,
+      },
+    });
+    setIcon(addPresetButton, "plus");
+    addPresetButton.addEventListener("click", async () => {
+      if (await this.host.addCustomHighlightColor(picker.getValue())) {
+        this.display();
+      }
+    });
+
+    const removePresetButton = actionRow.createEl("button", {
+      cls: "blankmark-color-action",
+      attr: {
+        type: "button",
+        title: messages.removeColorPreset,
+        "aria-label": messages.removeColorPreset,
+      },
+    });
+    setIcon(removePresetButton, "trash-2");
+    removePresetButton.addEventListener("click", async () => {
+      if (await this.host.removeCustomHighlightColor(picker.getValue())) {
+        this.display();
+      }
+    });
+
+    const presetGroup = colorSetting.controlEl.createDiv({
       cls: "blankmark-color-presets",
       attr: {
         role: "group",
         "aria-label": messages.colorPresetsName,
       },
     });
-    for (const preset of HIGHLIGHT_COLOR_PRESETS) {
-      const label = messages.colorPresets[preset.id];
+    const createPresetButton = (
+      color: string,
+      label: string,
+      custom: boolean,
+    ) => {
       const button = presetGroup.createEl("button", {
-        cls: "blankmark-color-preset",
+        cls: custom
+          ? "blankmark-color-preset is-custom"
+          : "blankmark-color-preset",
         attr: {
           type: "button",
-          title: `${label} · ${preset.color}`,
-          "aria-label": `${label} · ${preset.color}`,
+          title: `${label} · ${color}`,
+          "aria-label": `${label} · ${color}`,
         },
       });
-      button.style.setProperty("--blankmark-preset-color", preset.color);
+      button.style.setProperty("--blankmark-preset-color", color);
       button.addEventListener("click", async () => {
-        await this.host.updateHighlightColor(preset.color);
-        setPickerValue?.(preset.color);
-        syncPresetSelection(preset.color);
+        await this.host.updateHighlightColor(color);
+        picker.setValue(color);
+        syncPresetSelection(color);
       });
-      presetButtons.push({ button, color: preset.color });
+      presetButtons.push({ button, color });
+    };
+    for (const preset of HIGHLIGHT_COLOR_PRESETS) {
+      createPresetButton(
+        preset.color,
+        messages.colorPresets[preset.id],
+        false,
+      );
+    }
+    for (const [index, color] of
+      this.host.preferences.customHighlightColors.entries()) {
+      createPresetButton(
+        color,
+        `${messages.customColorPreset} ${index + 1}`,
+        true,
+      );
     }
     syncPresetSelection(this.host.preferences.highlightColor);
   }

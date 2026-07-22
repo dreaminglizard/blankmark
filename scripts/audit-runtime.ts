@@ -44,7 +44,10 @@ assert.doesNotMatch(pluginRuntime, /\bhotkeys\s*:/, "Plugin must not claim a def
 assert.doesNotMatch(styles, /recall-floating-property|file-properties|\.magic-pen\s*\{/);
 assert.match(styles, /\.blankmark-overlay\s*\{/);
 assert.match(styles, /env\(safe-area-inset-bottom/);
+assert.match(styles, /\.blankmark-highlight-control\s*\{/);
+assert.match(styles, /button\.blankmark-color-action\s*\{/);
 assert.match(styles, /button\.blankmark-color-preset\s*\{/);
+assert.match(styles, /button\.blankmark-color-preset\.is-custom/);
 assert.match(styles, /button\.blankmark-color-preset:focus-visible/);
 
 const importantCount = (styles.match(/!important/g) ?? []).length;
